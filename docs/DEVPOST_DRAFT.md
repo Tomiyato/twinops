@@ -32,13 +32,13 @@ The hard benchmark exposed two flaws in our own orchestration (an over-strict Cr
 A deterministic twin-based gate is what makes an LLM agent safe to act. Outcome-based metrics can be gamed by blunt actions (evacuation), so we report them alongside diagnosis accuracy.
 
 ## What's next
-Overlapping faults, a state estimator instead of the oracle twin state, real telemetry adapters, and harder adversarial scenarios.
+Randomised combinations of more than two faults, a state estimator instead of the oracle twin state, real telemetry adapters, and harder adversarial scenarios.
 
 ## Built with
 Python, FastAPI, Google Gemini API, google-genai, Docker, pytest
 
 ## Required items checklist
-- [ ] Live deployment URL (Hugging Face Spaces / Render) — **you create the account and secret**
+- [ ] Live deployment URL (Render) — **you create the account and secret**
 - [ ] Public repo URL with README (this folder)
 - [ ] Demo video (script in docs/DEMO_SCRIPT.md)
 - [ ] Mention prior work disclosure (README section) and Adaption Labs? (not used)

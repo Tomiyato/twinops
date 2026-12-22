@@ -1,14 +1,3 @@
----
-title: TwinOps
-emoji: 🧪
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
-pinned: false
-short_description: Multi-agent operator for a synthetic IVF-lab incubator fleet
----
-
 # TwinOps — an autonomous multi-agent operator for an IVF-lab incubator fleet
 
 Built for the **Zyrelyx Global AI Hackathon** (December 2026). Solo entry.
@@ -155,7 +144,8 @@ results above were re-run after the fixes and are unchanged for the baseline.
   works on controlled faults, not clinical-grade reliability.
 - The digital twin uses the lab's current physical state as its state estimate (a real deployment would need a state
   estimator) and assumes default fault parameters when simulating a hypothesis.
-- Only one fault at a time per scenario; overlapping faults are untested.
+- Overlapping faults are covered by only six hand-written scenarios with at most two causes each; larger or random fault
+  combinations are untested.
 - The "reference probe" is a perfect oracle plus tiny noise.
 - The simulated approver in the evaluation replaces a human; the dashboard has real Approve/Reject buttons.
 
