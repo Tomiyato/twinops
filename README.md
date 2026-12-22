@@ -2,6 +2,9 @@
 
 Built for the **Zyrelyx Global AI Hackathon** (December 2026). Solo entry.
 
+**Live demo:** https://twinops.onrender.com (free hosting: the first load after a quiet period can take about a minute;
+press *Play* to watch the Gemini agents; after changing the scenario, press *Start / reset* first)
+
 > **Scope & safety.** All data is **synthetic**. TwinOps reasons about **equipment and process state only**
 > (temperature / CO₂ / O₂, door events, gas cylinders, sensor health). It makes **no clinical, patient or embryo-selection
 > decisions**, and every action that touches samples requires a human. Research prototype, not a medical device.

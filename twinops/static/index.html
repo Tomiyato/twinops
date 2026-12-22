@@ -133,7 +133,8 @@ $('play').onclick=()=>{ if(timer) return stop(); $('play').textContent='⏸ Paus
 $('s1').onclick=()=>step(1); $('s10').onclick=()=>step(10); $('start').onclick=start; $('reveal').onchange=render;
 (async()=>{
   const sc=await api('/api/scenarios'); $('scn').innerHTML=sc.scenarios.map(s=>`<option>${esc(s)}</option>`).join('');
-  if(!sc.gemini_configured) $('be').querySelector('[value=gemini]').textContent='Gemini agents (no API key on server → falls back)';
+  if(sc.gemini_configured) $('be').value='gemini';
+  else $('be').querySelector('[value=gemini]').textContent='Gemini agents (no API key on server → falls back)';
   $('scn').value='cylinder_depletion@CYL-A'; await start();
 })();
 </script>

@@ -38,7 +38,7 @@ Randomised combinations of more than two faults, a state estimator instead of th
 Python, FastAPI, Google Gemini API, google-genai, Docker, pytest
 
 ## Required items checklist
-- [ ] Live deployment URL (Render) — **you create the account and secret**
-- [ ] Public repo URL with README (this folder)
+- [x] Live deployment URL: https://twinops.onrender.com
+- [x] Public repo URL: https://github.com/Tomiyato/twinops
 - [ ] Demo video (script in docs/DEMO_SCRIPT.md)
 - [ ] Mention prior work disclosure (README section) and Adaption Labs? (not used)
