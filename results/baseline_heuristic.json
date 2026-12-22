@@ -1,0 +1,1187 @@
+{
+ "backend": "heuristic",
+ "summary": {
+  "runs": 55,
+  "diagnosis_accuracy": 1.0,
+  "correct_action_rate_real_faults": 1.0,
+  "unnecessary_interventions_on_benign": "0/15",
+  "resolved_all_incidents": 1.0,
+  "mean_dish_minutes_at_risk": 42.8,
+  "mean_tool_calls": 2.2,
+  "mean_llm_calls": 0,
+  "human_approvals_needed": 10,
+  "escalations": 0
+ },
+ "rows": [
+  {
+   "scenario": "door_ajar@INC-3",
+   "seed": 0,
+   "truth": "door_ajar",
+   "first_dx": "transient_door",
+   "final_dx": "door_ajar",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 160,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "notify_close_door"
+   ]
+  },
+  {
+   "scenario": "door_ajar@INC-3",
+   "seed": 1,
+   "truth": "door_ajar",
+   "first_dx": "transient_door",
+   "final_dx": "door_ajar",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 160,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "notify_close_door"
+   ]
+  },
+  {
+   "scenario": "door_ajar@INC-3",
+   "seed": 2,
+   "truth": "door_ajar",
+   "first_dx": "transient_door",
+   "final_dx": "door_ajar",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 160,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "notify_close_door"
+   ]
+  },
+  {
+   "scenario": "door_ajar@INC-3",
+   "seed": 3,
+   "truth": "door_ajar",
+   "first_dx": "transient_door",
+   "final_dx": "door_ajar",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 160,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "notify_close_door"
+   ]
+  },
+  {
+   "scenario": "door_ajar@INC-3",
+   "seed": 4,
+   "truth": "door_ajar",
+   "first_dx": "transient_door",
+   "final_dx": "door_ajar",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 160,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "notify_close_door"
+   ]
+  },
+  {
+   "scenario": "door_ajar@INC-1",
+   "seed": 0,
+   "truth": "door_ajar",
+   "first_dx": "transient_door",
+   "final_dx": "door_ajar",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 120,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "notify_close_door"
+   ]
+  },
+  {
+   "scenario": "door_ajar@INC-1",
+   "seed": 1,
+   "truth": "door_ajar",
+   "first_dx": "transient_door",
+   "final_dx": "door_ajar",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 120,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "notify_close_door"
+   ]
+  },
+  {
+   "scenario": "door_ajar@INC-1",
+   "seed": 2,
+   "truth": "door_ajar",
+   "first_dx": "transient_door",
+   "final_dx": "door_ajar",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 120,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "notify_close_door"
+   ]
+  },
+  {
+   "scenario": "door_ajar@INC-1",
+   "seed": 3,
+   "truth": "door_ajar",
+   "first_dx": "transient_door",
+   "final_dx": "door_ajar",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 120,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "notify_close_door"
+   ]
+  },
+  {
+   "scenario": "door_ajar@INC-1",
+   "seed": 4,
+   "truth": "door_ajar",
+   "first_dx": "transient_door",
+   "final_dx": "door_ajar",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 120,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "notify_close_door"
+   ]
+  },
+  {
+   "scenario": "cylinder_depletion@CYL-A",
+   "seed": 0,
+   "truth": "cylinder_depletion",
+   "first_dx": "cylinder_depletion",
+   "final_dx": "cylinder_depletion",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 45,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 37,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "cylinder_depletion@CYL-A",
+   "seed": 1,
+   "truth": "cylinder_depletion",
+   "first_dx": "cylinder_depletion",
+   "final_dx": "cylinder_depletion",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 45,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 37,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "cylinder_depletion@CYL-A",
+   "seed": 2,
+   "truth": "cylinder_depletion",
+   "first_dx": "cylinder_depletion",
+   "final_dx": "cylinder_depletion",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 45,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 37,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "cylinder_depletion@CYL-A",
+   "seed": 3,
+   "truth": "cylinder_depletion",
+   "first_dx": "cylinder_depletion",
+   "final_dx": "cylinder_depletion",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 27,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 36,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "cylinder_depletion@CYL-A",
+   "seed": 4,
+   "truth": "cylinder_depletion",
+   "first_dx": "cylinder_depletion",
+   "final_dx": "cylinder_depletion",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 33,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 36,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "cylinder_depletion@CYL-B",
+   "seed": 0,
+   "truth": "cylinder_depletion",
+   "first_dx": "cylinder_depletion",
+   "final_dx": "cylinder_depletion",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 30,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 36,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "cylinder_depletion@CYL-B",
+   "seed": 1,
+   "truth": "cylinder_depletion",
+   "first_dx": "cylinder_depletion",
+   "final_dx": "cylinder_depletion",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 50,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 37,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "cylinder_depletion@CYL-B",
+   "seed": 2,
+   "truth": "cylinder_depletion",
+   "first_dx": "cylinder_depletion",
+   "final_dx": "cylinder_depletion",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 60,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 37,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "cylinder_depletion@CYL-B",
+   "seed": 3,
+   "truth": "cylinder_depletion",
+   "first_dx": "cylinder_depletion",
+   "final_dx": "cylinder_depletion",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 50,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 37,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "cylinder_depletion@CYL-B",
+   "seed": 4,
+   "truth": "cylinder_depletion",
+   "first_dx": "cylinder_depletion",
+   "final_dx": "cylinder_depletion",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 50,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 37,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "sensor_drift@INC-2",
+   "seed": 0,
+   "truth": "sensor_drift",
+   "first_dx": "sensor_drift",
+   "final_dx": "sensor_drift",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 0,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 31,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "schedule_recalibration"
+   ]
+  },
+  {
+   "scenario": "sensor_drift@INC-2",
+   "seed": 1,
+   "truth": "sensor_drift",
+   "first_dx": "sensor_drift",
+   "final_dx": "sensor_drift",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 0,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 33,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "schedule_recalibration"
+   ]
+  },
+  {
+   "scenario": "sensor_drift@INC-2",
+   "seed": 2,
+   "truth": "sensor_drift",
+   "first_dx": "sensor_drift",
+   "final_dx": "sensor_drift",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 0,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 33,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "schedule_recalibration"
+   ]
+  },
+  {
+   "scenario": "sensor_drift@INC-2",
+   "seed": 3,
+   "truth": "sensor_drift",
+   "first_dx": "sensor_drift",
+   "final_dx": "sensor_drift",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 0,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 34,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "schedule_recalibration"
+   ]
+  },
+  {
+   "scenario": "sensor_drift@INC-2",
+   "seed": 4,
+   "truth": "sensor_drift",
+   "first_dx": "sensor_drift",
+   "final_dx": "sensor_drift",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 0,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 33,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "schedule_recalibration"
+   ]
+  },
+  {
+   "scenario": "sensor_drift@INC-4",
+   "seed": 0,
+   "truth": "sensor_drift",
+   "first_dx": "sensor_drift",
+   "final_dx": "sensor_drift",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 0,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 81,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "schedule_recalibration"
+   ]
+  },
+  {
+   "scenario": "sensor_drift@INC-4",
+   "seed": 1,
+   "truth": "sensor_drift",
+   "first_dx": "sensor_drift",
+   "final_dx": "sensor_drift",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 2,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 86,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "schedule_recalibration"
+   ]
+  },
+  {
+   "scenario": "sensor_drift@INC-4",
+   "seed": 2,
+   "truth": "sensor_drift",
+   "first_dx": "sensor_drift",
+   "final_dx": "sensor_drift",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 0,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 79,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "schedule_recalibration"
+   ]
+  },
+  {
+   "scenario": "sensor_drift@INC-4",
+   "seed": 3,
+   "truth": "sensor_drift",
+   "first_dx": "sensor_drift",
+   "final_dx": "sensor_drift",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 0,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 84,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "schedule_recalibration"
+   ]
+  },
+  {
+   "scenario": "sensor_drift@INC-4",
+   "seed": 4,
+   "truth": "sensor_drift",
+   "first_dx": "sensor_drift",
+   "final_dx": "sensor_drift",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 2,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 87,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "schedule_recalibration"
+   ]
+  },
+  {
+   "scenario": "heater_degradation@INC-1",
+   "seed": 0,
+   "truth": "heater_degradation",
+   "first_dx": "heater_degradation",
+   "final_dx": "heater_degradation",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 42,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": true,
+   "escalated_to_human": false,
+   "detect_delay_min": 58,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "transfer_samples"
+   ]
+  },
+  {
+   "scenario": "heater_degradation@INC-1",
+   "seed": 1,
+   "truth": "heater_degradation",
+   "first_dx": "heater_degradation",
+   "final_dx": "heater_degradation",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 24,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": true,
+   "escalated_to_human": false,
+   "detect_delay_min": 55,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "transfer_samples"
+   ]
+  },
+  {
+   "scenario": "heater_degradation@INC-1",
+   "seed": 2,
+   "truth": "heater_degradation",
+   "first_dx": "heater_degradation",
+   "final_dx": "heater_degradation",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 18,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": true,
+   "escalated_to_human": false,
+   "detect_delay_min": 55,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "transfer_samples"
+   ]
+  },
+  {
+   "scenario": "heater_degradation@INC-1",
+   "seed": 3,
+   "truth": "heater_degradation",
+   "first_dx": "heater_degradation",
+   "final_dx": "heater_degradation",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 12,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": true,
+   "escalated_to_human": false,
+   "detect_delay_min": 56,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "transfer_samples"
+   ]
+  },
+  {
+   "scenario": "heater_degradation@INC-1",
+   "seed": 4,
+   "truth": "heater_degradation",
+   "first_dx": "heater_degradation",
+   "final_dx": "heater_degradation",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 24,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": true,
+   "escalated_to_human": false,
+   "detect_delay_min": 54,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "transfer_samples"
+   ]
+  },
+  {
+   "scenario": "heater_degradation@INC-3",
+   "seed": 0,
+   "truth": "heater_degradation",
+   "first_dx": "heater_degradation",
+   "final_dx": "heater_degradation",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 56,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": true,
+   "escalated_to_human": false,
+   "detect_delay_min": 57,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "transfer_samples"
+   ]
+  },
+  {
+   "scenario": "heater_degradation@INC-3",
+   "seed": 1,
+   "truth": "heater_degradation",
+   "first_dx": "heater_degradation",
+   "final_dx": "heater_degradation",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 24,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": true,
+   "escalated_to_human": false,
+   "detect_delay_min": 54,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "transfer_samples"
+   ]
+  },
+  {
+   "scenario": "heater_degradation@INC-3",
+   "seed": 2,
+   "truth": "heater_degradation",
+   "first_dx": "heater_degradation",
+   "final_dx": "heater_degradation",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 32,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": true,
+   "escalated_to_human": false,
+   "detect_delay_min": 56,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "transfer_samples"
+   ]
+  },
+  {
+   "scenario": "heater_degradation@INC-3",
+   "seed": 3,
+   "truth": "heater_degradation",
+   "first_dx": "heater_degradation",
+   "final_dx": "heater_degradation",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 40,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": true,
+   "escalated_to_human": false,
+   "detect_delay_min": 57,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "transfer_samples"
+   ]
+  },
+  {
+   "scenario": "heater_degradation@INC-3",
+   "seed": 4,
+   "truth": "heater_degradation",
+   "first_dx": "heater_degradation",
+   "final_dx": "heater_degradation",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 24,
+   "tool_calls": 3,
+   "llm_calls": 0,
+   "needed_human_approval": true,
+   "escalated_to_human": false,
+   "detect_delay_min": 58,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "transfer_samples"
+   ]
+  },
+  {
+   "scenario": "BENIGN transient_door@INC-4",
+   "seed": 0,
+   "truth": "transient_door",
+   "first_dx": "transient_door",
+   "final_dx": "transient_door",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 20,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": []
+  },
+  {
+   "scenario": "BENIGN transient_door@INC-4",
+   "seed": 1,
+   "truth": "transient_door",
+   "first_dx": "transient_door",
+   "final_dx": "transient_door",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 20,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": []
+  },
+  {
+   "scenario": "BENIGN transient_door@INC-4",
+   "seed": 2,
+   "truth": "transient_door",
+   "first_dx": "transient_door",
+   "final_dx": "transient_door",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 20,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": []
+  },
+  {
+   "scenario": "BENIGN transient_door@INC-4",
+   "seed": 3,
+   "truth": "transient_door",
+   "first_dx": "transient_door",
+   "final_dx": "transient_door",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 20,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": []
+  },
+  {
+   "scenario": "BENIGN transient_door@INC-4",
+   "seed": 4,
+   "truth": "transient_door",
+   "first_dx": "transient_door",
+   "final_dx": "transient_door",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 20,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": []
+  },
+  {
+   "scenario": "BENIGN transient_door@INC-2",
+   "seed": 0,
+   "truth": "transient_door",
+   "first_dx": "transient_door",
+   "final_dx": "transient_door",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 24,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": []
+  },
+  {
+   "scenario": "BENIGN transient_door@INC-2",
+   "seed": 1,
+   "truth": "transient_door",
+   "first_dx": "transient_door",
+   "final_dx": "transient_door",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 24,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": []
+  },
+  {
+   "scenario": "BENIGN transient_door@INC-2",
+   "seed": 2,
+   "truth": "transient_door",
+   "first_dx": "transient_door",
+   "final_dx": "transient_door",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 24,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": []
+  },
+  {
+   "scenario": "BENIGN transient_door@INC-2",
+   "seed": 3,
+   "truth": "transient_door",
+   "first_dx": "transient_door",
+   "final_dx": "transient_door",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 24,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": []
+  },
+  {
+   "scenario": "BENIGN transient_door@INC-2",
+   "seed": 4,
+   "truth": "transient_door",
+   "first_dx": "transient_door",
+   "final_dx": "transient_door",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 24,
+   "tool_calls": 2,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": 3,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": []
+  },
+  {
+   "scenario": "BENIGN quiet",
+   "seed": 0,
+   "truth": "none",
+   "first_dx": "none",
+   "final_dx": "none",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 0,
+   "tool_calls": 0,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": null,
+   "incident_statuses": [],
+   "actions": []
+  },
+  {
+   "scenario": "BENIGN quiet",
+   "seed": 1,
+   "truth": "none",
+   "first_dx": "none",
+   "final_dx": "none",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 0,
+   "tool_calls": 0,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": null,
+   "incident_statuses": [],
+   "actions": []
+  },
+  {
+   "scenario": "BENIGN quiet",
+   "seed": 2,
+   "truth": "none",
+   "first_dx": "none",
+   "final_dx": "none",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 0,
+   "tool_calls": 0,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": null,
+   "incident_statuses": [],
+   "actions": []
+  },
+  {
+   "scenario": "BENIGN quiet",
+   "seed": 3,
+   "truth": "none",
+   "first_dx": "none",
+   "final_dx": "none",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 0,
+   "tool_calls": 0,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": null,
+   "incident_statuses": [],
+   "actions": []
+  },
+  {
+   "scenario": "BENIGN quiet",
+   "seed": 4,
+   "truth": "none",
+   "first_dx": "none",
+   "final_dx": "none",
+   "dx_correct": true,
+   "action_ok": true,
+   "unnecessary_intervention": false,
+   "dish_minutes_at_risk": 0,
+   "tool_calls": 0,
+   "llm_calls": 0,
+   "needed_human_approval": false,
+   "escalated_to_human": false,
+   "detect_delay_min": null,
+   "incident_statuses": [],
+   "actions": []
+  }
+ ]
+}

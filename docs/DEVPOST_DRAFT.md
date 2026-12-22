@@ -1,0 +1,44 @@
+# Devpost submission draft (edit freely; paste into the form yourself)
+
+**Project name:** TwinOps
+
+**Tagline:** Autonomous multi-agent operator for an IVF-lab incubator fleet that verifies every action on a digital twin before it touches the lab.
+
+## Inspiration
+IVF labs depend on incubators that must hold temperature, CO₂ and O₂ within tight bands. When an alarm fires, a technician must work out *why*
+(door left open, CO₂ cylinder running out, drifting sensor, failing heater) because the right response differs and the wrong one is costly.
+This is equipment and process monitoring only: TwinOps never makes clinical or embryo-related decisions.
+
+## What it does
+A closed loop of agents operates a simulated four-incubator lab:
+Observer (deterministic) → Diagnostician (Gemini, function calling over six read-only tools) → Planner (Gemini, one action from a closed catalog)
+→ **Critic (simulates the plan on a forked digital twin and gates it)** → Executor → outcome verification and incident memory.
+Actions that touch samples always require a human approval; this is enforced in code.
+
+## How we built it
+Python, FastAPI, Gemini (`gemini-3.5-flash-lite`) via the google-genai SDK. A first-order lab simulator with five fault types plus benign events.
+The Critic seeds a twin with the *agent's hypothesis* (never the hidden ground truth), compares predicted dish-minutes at risk with and without the action,
+and rejects both unsafe inaction and unnecessary intervention. 32 tests, evaluation harness with known ground truth, a dashboard with a live agent trace.
+
+## Results (all from `python -m twinops.eval`, raw rows in `results/`)
+- Easy suite (11 scenarios): Gemini agents 22/22 correct diagnoses and actions, 0/6 unnecessary interventions; the rule baseline also scores 100 %, so this suite does not separate them.
+- Hard suite (6 compound/masked/constrained scenarios, 18 runs): end state safe 100 % (Gemini) vs 83 % (rule baseline); mean risk 95.9 vs 299.7 dish-minutes;
+  but Gemini missed a true cause in 2/18 runs and executed 5 sample transfers (human-approved in simulation).
+
+## Challenges
+The hard benchmark exposed two flaws in our own orchestration (an over-strict Critic and escalations that masked later faults). We fixed them *before* the Gemini hard run and documented it in the README.
+
+## What we learned
+A deterministic twin-based gate is what makes an LLM agent safe to act. Outcome-based metrics can be gamed by blunt actions (evacuation), so we report them alongside diagnosis accuracy.
+
+## What's next
+Overlapping faults, a state estimator instead of the oracle twin state, real telemetry adapters, and harder adversarial scenarios.
+
+## Built with
+Python, FastAPI, Google Gemini API, google-genai, Docker, pytest
+
+## Required items checklist
+- [ ] Live deployment URL (Hugging Face Spaces / Render) — **you create the account and secret**
+- [ ] Public repo URL with README (this folder)
+- [ ] Demo video (script in docs/DEMO_SCRIPT.md)
+- [ ] Mention prior work disclosure (README section) and Adaption Labs? (not used)

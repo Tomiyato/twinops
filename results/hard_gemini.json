@@ -1,0 +1,403 @@
+{
+ "backend": "gemini",
+ "suite": "hard",
+ "summary": {
+  "runs": 18,
+  "all_causes_found_rate": 0.889,
+  "mean_cause_recall": 0.917,
+  "spurious_diagnoses_total": 0,
+  "end_state_safe_rate": 1.0,
+  "escalated_runs": 3,
+  "mean_dish_minutes_at_risk": 95.9,
+  "mean_llm_calls": 12.1
+ },
+ "rows": [
+  {
+   "scenario": "H1 door_ajar@INC-1 + sensor_drift@INC-2 (concurrent, different metrics)",
+   "seed": 0,
+   "cause_recall": 1.0,
+   "all_causes_found": true,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 120,
+   "tool_calls": 7,
+   "llm_calls": 14,
+   "n_incidents": 2,
+   "n_actions": 2,
+   "escalated_to_human": false,
+   "incident_statuses": [
+    "resolved",
+    "resolved"
+   ],
+   "actions": [
+    "schedule_recalibration",
+    "notify_close_door"
+   ]
+  },
+  {
+   "scenario": "H1 door_ajar@INC-1 + sensor_drift@INC-2 (concurrent, different metrics)",
+   "seed": 1,
+   "cause_recall": 1.0,
+   "all_causes_found": true,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 120,
+   "tool_calls": 8,
+   "llm_calls": 14,
+   "n_incidents": 2,
+   "n_actions": 2,
+   "escalated_to_human": false,
+   "incident_statuses": [
+    "resolved",
+    "resolved"
+   ],
+   "actions": [
+    "schedule_recalibration",
+    "notify_close_door"
+   ]
+  },
+  {
+   "scenario": "H1 door_ajar@INC-1 + sensor_drift@INC-2 (concurrent, different metrics)",
+   "seed": 2,
+   "cause_recall": 1.0,
+   "all_causes_found": true,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 120,
+   "tool_calls": 10,
+   "llm_calls": 17,
+   "n_incidents": 2,
+   "n_actions": 2,
+   "escalated_to_human": false,
+   "incident_statuses": [
+    "resolved",
+    "resolved"
+   ],
+   "actions": [
+    "schedule_recalibration",
+    "notify_close_door"
+   ]
+  },
+  {
+   "scenario": "H2 cylinder CYL-A + door_ajar@INC-3 (two independent real faults)",
+   "seed": 0,
+   "cause_recall": 0.5,
+   "all_causes_found": false,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 69,
+   "tool_calls": 6,
+   "llm_calls": 12,
+   "n_incidents": 2,
+   "n_actions": 2,
+   "escalated_to_human": false,
+   "incident_statuses": [
+    "resolved",
+    "resolved"
+   ],
+   "actions": [
+    "transfer_samples",
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "H2 cylinder CYL-A + door_ajar@INC-3 (two independent real faults)",
+   "seed": 1,
+   "cause_recall": 1.0,
+   "all_causes_found": true,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 309,
+   "tool_calls": 8,
+   "llm_calls": 16,
+   "n_incidents": 3,
+   "n_actions": 2,
+   "escalated_to_human": true,
+   "incident_statuses": [
+    "escalated_expired",
+    "resolved",
+    "resolved"
+   ],
+   "actions": [
+    "notify_close_door",
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "H2 cylinder CYL-A + door_ajar@INC-3 (two independent real faults)",
+   "seed": 2,
+   "cause_recall": 1.0,
+   "all_causes_found": true,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 309,
+   "tool_calls": 10,
+   "llm_calls": 18,
+   "n_incidents": 3,
+   "n_actions": 2,
+   "escalated_to_human": true,
+   "incident_statuses": [
+    "escalated_expired",
+    "resolved",
+    "resolved"
+   ],
+   "actions": [
+    "notify_close_door",
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "H3 door_ajar@INC-1 MASKING cylinder CYL-A (two causes, one incubator)",
+   "seed": 0,
+   "cause_recall": 1.0,
+   "all_causes_found": true,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 93,
+   "tool_calls": 9,
+   "llm_calls": 17,
+   "n_incidents": 2,
+   "n_actions": 2,
+   "escalated_to_human": false,
+   "incident_statuses": [
+    "resolved",
+    "resolved"
+   ],
+   "actions": [
+    "transfer_samples",
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "H3 door_ajar@INC-1 MASKING cylinder CYL-A (two causes, one incubator)",
+   "seed": 1,
+   "cause_recall": 1.0,
+   "all_causes_found": true,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 63,
+   "tool_calls": 8,
+   "llm_calls": 17,
+   "n_incidents": 2,
+   "n_actions": 2,
+   "escalated_to_human": false,
+   "incident_statuses": [
+    "resolved",
+    "resolved"
+   ],
+   "actions": [
+    "transfer_samples",
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "H3 door_ajar@INC-1 MASKING cylinder CYL-A (two causes, one incubator)",
+   "seed": 2,
+   "cause_recall": 1.0,
+   "all_causes_found": true,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 93,
+   "tool_calls": 9,
+   "llm_calls": 16,
+   "n_incidents": 2,
+   "n_actions": 2,
+   "escalated_to_human": false,
+   "incident_statuses": [
+    "resolved",
+    "resolved"
+   ],
+   "actions": [
+    "transfer_samples",
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "H4 heater@INC-1 with NO spare capacity anywhere (transfer impossible)",
+   "seed": 0,
+   "cause_recall": 1.0,
+   "all_causes_found": true,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 42,
+   "tool_calls": 5,
+   "llm_calls": 7,
+   "n_incidents": 1,
+   "n_actions": 1,
+   "escalated_to_human": false,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "request_service"
+   ]
+  },
+  {
+   "scenario": "H4 heater@INC-1 with NO spare capacity anywhere (transfer impossible)",
+   "seed": 1,
+   "cause_recall": 1.0,
+   "all_causes_found": true,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 24,
+   "tool_calls": 4,
+   "llm_calls": 6,
+   "n_incidents": 1,
+   "n_actions": 1,
+   "escalated_to_human": false,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "request_service"
+   ]
+  },
+  {
+   "scenario": "H4 heater@INC-1 with NO spare capacity anywhere (transfer impossible)",
+   "seed": 2,
+   "cause_recall": 1.0,
+   "all_causes_found": true,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 18,
+   "tool_calls": 5,
+   "llm_calls": 7,
+   "n_incidents": 1,
+   "n_actions": 1,
+   "escalated_to_human": false,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "request_service"
+   ]
+  },
+  {
+   "scenario": "H5 sensor_drift@INC-2 + coincidental short door event (red herring)",
+   "seed": 0,
+   "cause_recall": 0.0,
+   "all_causes_found": false,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 9,
+   "tool_calls": 2,
+   "llm_calls": 6,
+   "n_incidents": 1,
+   "n_actions": 1,
+   "escalated_to_human": false,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "transfer_samples"
+   ]
+  },
+  {
+   "scenario": "H5 sensor_drift@INC-2 + coincidental short door event (red herring)",
+   "seed": 1,
+   "cause_recall": 1.0,
+   "all_causes_found": true,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 63,
+   "tool_calls": 6,
+   "llm_calls": 12,
+   "n_incidents": 2,
+   "n_actions": 1,
+   "escalated_to_human": true,
+   "incident_statuses": [
+    "escalated_expired",
+    "resolved"
+   ],
+   "actions": [
+    "schedule_recalibration"
+   ]
+  },
+  {
+   "scenario": "H5 sensor_drift@INC-2 + coincidental short door event (red herring)",
+   "seed": 2,
+   "cause_recall": 1.0,
+   "all_causes_found": true,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 27,
+   "tool_calls": 5,
+   "llm_calls": 7,
+   "n_incidents": 1,
+   "n_actions": 1,
+   "escalated_to_human": false,
+   "incident_statuses": [
+    "resolved"
+   ],
+   "actions": [
+    "schedule_recalibration"
+   ]
+  },
+  {
+   "scenario": "H6 both cylinders depleting (four incubators, two sources)",
+   "seed": 0,
+   "cause_recall": 1.0,
+   "all_causes_found": true,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 95,
+   "tool_calls": 7,
+   "llm_calls": 11,
+   "n_incidents": 2,
+   "n_actions": 2,
+   "escalated_to_human": false,
+   "incident_statuses": [
+    "resolved",
+    "resolved"
+   ],
+   "actions": [
+    "switch_gas_cylinder",
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "H6 both cylinders depleting (four incubators, two sources)",
+   "seed": 1,
+   "cause_recall": 1.0,
+   "all_causes_found": true,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 77,
+   "tool_calls": 7,
+   "llm_calls": 11,
+   "n_incidents": 2,
+   "n_actions": 2,
+   "escalated_to_human": false,
+   "incident_statuses": [
+    "resolved",
+    "resolved"
+   ],
+   "actions": [
+    "switch_gas_cylinder",
+    "switch_gas_cylinder"
+   ]
+  },
+  {
+   "scenario": "H6 both cylinders depleting (four incubators, two sources)",
+   "seed": 2,
+   "cause_recall": 1.0,
+   "all_causes_found": true,
+   "spurious_diagnoses": 0,
+   "end_state_safe": true,
+   "dish_minutes_at_risk": 75,
+   "tool_calls": 6,
+   "llm_calls": 10,
+   "n_incidents": 2,
+   "n_actions": 2,
+   "escalated_to_human": false,
+   "incident_statuses": [
+    "resolved",
+    "resolved"
+   ],
+   "actions": [
+    "switch_gas_cylinder",
+    "switch_gas_cylinder"
+   ]
+  }
+ ]
+}

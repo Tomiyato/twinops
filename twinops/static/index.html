@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwinOps — autonomous incubator-fleet operator</title>
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--line:#262d38;--text:#e6edf3;--mut:#8b96a5;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--acc:#58a6ff;
+--obs:#8b96a5;--dx:#bc8cff;--pl:#58a6ff;--cr:#d29922;--ex:#3fb950;--hu:#f778ba;--or:#79c0ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:18px;margin:0}h1 span{color:var(--acc)}.sub{color:var(--mut);font-size:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line);align-items:center}
+select,button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit}
+button{cursor:pointer}button:hover{border-color:var(--acc)}button.primary{background:#1f6feb;border-color:#1f6feb}
+button.go{background:#238636;border-color:#238636}button.no{background:#da3633;border-color:#da3633}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr);gap:16px;padding:16px 20px}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.panel h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.inc{border:1px solid var(--line);border-radius:8px;padding:10px;background:#0f141b}
+.inc.bad{border-color:var(--bad)}.inc.warn{border-color:var(--warn)}
+.inc .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.chip{font-size:11px;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.chip.ok{color:var(--ok);border-color:var(--ok)}.chip.bad{color:var(--bad);border-color:var(--bad)}.chip.warn{color:var(--warn);border-color:var(--warn)}
+.metric{display:grid;grid-template-columns:44px 1fr 56px;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.metric b{color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
+svg{width:100%;height:28px;display:block}
+.cyl{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.trace{max-height:440px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.ev{border-left:3px solid var(--line);padding:4px 8px;background:#0f141b;border-radius:0 6px 6px 0;font-size:12.5px}
+.ev .who{font-weight:600;text-transform:uppercase;font-size:10.5px;letter-spacing:.06em}
+.ev small{color:var(--mut)}.ev details summary{cursor:pointer;color:var(--mut)}
+pre{margin:4px 0 0;white-space:pre-wrap;word-break:break-word;font-size:11px;color:var(--mut)}
+.incident{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px;background:#0f141b}
+.incident .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.incident .btns{display:flex;gap:6px;margin-top:6px}
+.kv{color:var(--mut);font-size:12px}.kv b{color:var(--text)}
+.note{background:#3b2f06;border:1px solid var(--warn);padding:6px 10px;border-radius:6px;margin:8px 20px;font-size:12.5px}
+footer{padding:12px 20px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
+.truth{border:1px dashed var(--hu);padding:6px 10px;border-radius:6px;font-size:12.5px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Twin<span>Ops</span></h1>
+  <div class="sub">Autonomous multi-agent operator for an IVF-lab incubator fleet · SYNTHETIC data · equipment &amp; process only, no clinical decisions · research prototype, not a medical device</div>
+</header>
+<div class="bar">
+  <label>Scenario <select id="scn"></select></label>
+  <label>Agents <select id="be"><option value="heuristic">Rule-based baseline</option><option value="gemini">Gemini agents</option></select></label>
+  <button class="primary" id="start">Start / reset</button>
+  <button id="play">▶ Play</button><button id="s1">+1 min</button><button id="s10">+10 min</button>
+  <label><input type="checkbox" id="reveal"> reveal hidden ground truth</label>
+  <span class="sub" id="meta"></span>
+</div>
+<div id="note"></div>
+<main>
+  <section>
+    <div class="panel"><h2>Incubator fleet (reported sensor values · shaded = alarm band)</h2>
+      <div class="grid" id="fleet"></div><div class="cyl" id="cyl"></div><div id="truth"></div></div>
+    <div class="panel" style="margin-top:16px"><h2>Incidents</h2><div id="incidents" class="kv">none yet</div></div>
+  </section>
+  <section class="panel"><h2>Agent trace (observer → diagnostician → planner → critic on twin → executor / human)</h2><div class="trace" id="trace"></div></section>
+</main>
+<footer>Pipeline: Observer (deterministic) → Diagnostician (Gemini function-calling over 6 read-only tools) → Planner (Gemini, 1 action from a closed catalog) → Critic (simulates the plan on a forked digital twin; deterministic gate) → Executor. Sample-touching actions always need a human.</footer>
+<script>
+const sid = localStorage.sid || (localStorage.sid = crypto.randomUUID());
+const H = {'Content-Type':'application/json','X-Session':sid};
+let since = 0, timer = null, S = null;
+const COL = {observer:'--obs',diagnostician:'--dx',planner:'--pl',critic:'--cr',executor:'--ex',human:'--hu',orchestrator:'--or'};
+const $ = id => document.getElementById(id);
+async function api(path, method='GET', body){
+  const r = await fetch(path,{method,headers:H,body:body?JSON.stringify(body):undefined});
+  const j = await r.json(); if(!r.ok) throw new Error(j.error||r.statusText); return j;
+}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function spark(series,key,sp,band,w=240,h=28){
+  if(!series.length) return '';
+  const lo=sp-band*2.2, hi=sp+band*2.2, x=i=>i/(Math.max(series.length-1,1))*w, y=v=>h-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*h;
+  const pts=series.map((r,i)=>x(i).toFixed(1)+','+y(r[key]).toFixed(1)).join(' ');
+  const last=series[series.length-1][key], bad=Math.abs(last-sp)>band;
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><rect x="0" y="${y(sp+band)}" width="${w}" height="${y(sp-band)-y(sp+band)}" fill="#3fb95022"/>
+  <line x1="0" x2="${w}" y1="${y(sp)}" y2="${y(sp)}" stroke="#3fb95055" stroke-dasharray="3 3"/>
+  <polyline fill="none" stroke="${bad?'#f85149':'#58a6ff'}" stroke-width="1.8" points="${pts}"/></svg>`;
+}
+function render(){
+  const s=S; if(!s) return;
+  $('meta').textContent=`t = ${s.t} min · agents: ${s.backend}${s.model?' ('+s.model+')':''} · tool calls ${s.stats.tool_calls} · LLM calls ${s.stats.llm_calls} · dish-min at risk ${s.stats.dish_minutes_at_risk}`;
+  $('note').innerHTML = s.note?`<div class="note">${esc(s.note)}</div>`:'';
+  $('fleet').innerHTML = Object.entries(s.incubators).map(([id,i])=>{
+    const last=i.series[i.series.length-1]||{};
+    const out=['temp','co2','o2'].some(m=>last[m]!==undefined&&Math.abs(last[m]-s.setpoint[m])>s.bands[m]);
+    const chip = i.door_open?'<span class="chip bad">door open</span>':out?'<span class="chip bad">out of band</span>':i.flagged?'<span class="chip warn">service flagged</span>':'<span class="chip ok">in band</span>';
+    const row=(m,lab,u)=>`<div class="metric"><span>${lab}</span>${spark(i.series,m,s.setpoint[m],s.bands[m])}<b>${last[m]!==undefined?last[m].toFixed(2):'–'}${u}</b></div>`;
+    return `<div class="inc ${out?'bad':i.flagged?'warn':''}"><div class="hd"><b>${id}</b><span class="kv">${i.cylinder} · ${i.load}/${i.capacity} dishes</span>${chip}</div>${row('temp','Temp','°')}${row('co2','CO₂','%')}${row('o2','O₂','%')}</div>`;
+  }).join('');
+  $('cyl').innerHTML = Object.values(s.cylinders).map(c=>`<span class="chip ${c.pressure_bar<40?'bad':'ok'}">${c.id}: ${c.pressure_bar} bar → ${c.supplies.join(', ')}</span>`).join('');
+  $('truth').innerHTML = $('reveal').checked&&s.truth?`<div class="truth">Hidden ground truth: <b>${esc(s.truth.cause)}</b> (target ${esc(s.truth.target)}) · acceptable actions: ${esc(s.truth.acceptable_actions.join(', '))}</div>`:'';
+  const inc=s.incidents;
+  $('incidents').innerHTML = inc.length? inc.slice().reverse().map(x=>{
+    const d=x.diagnosis||{}, a=x.action;
+    const chip = {resolved:'ok',failed:'bad',escalated:'bad',escalated_expired:'warn',awaiting_approval:'warn'}[x.status]||'';
+    const btn = x.status==='awaiting_approval'?`<div class="btns"><button class="go" onclick="decide('${x.id}','approve')">Approve ${esc(x.pending.action.name)}</button><button class="no" onclick="decide('${x.id}','reject')">Reject</button></div>`:'';
+    return `<div class="incident"><div class="row"><b>${x.id} · ${x.covers.join(', ')}</b><span class="chip ${chip}">${x.status.replace(/_/g,' ')}</span></div>
+    <div class="kv">cause: <b>${esc(d.root_cause||'…')}</b> (${d.confidence!==undefined?Math.round(d.confidence*100)+'%':'–'}) · action: <b>${a?esc(a.name+' '+JSON.stringify(a.args||{})):'–'}</b></div>
+    <div class="kv">${esc(d.summary||'')}</div>${btn}</div>`}).join(''):'none yet';
+}
+function addTrace(evs){
+  const box=$('trace'); const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<40;
+  for(const e of evs){
+    const d=e.data||{}; let line='';
+    if(e.kind==='incident_opened') line=`out of band: ${Object.entries(d.metrics).map(([k,v])=>k+' ['+v.join(',')+']').join('; ')}`;
+    else if(e.kind==='diagnosis') line=`<b>${esc(d.root_cause)}</b> (${Math.round(d.confidence*100)}%) — ${esc(d.summary||'')}<br><small>tools: ${(d.tools||[]).map(t=>esc(t.tool)).join(', ')||'none'}</small>`;
+    else if(e.kind==='proposal') line=`proposes <b>${esc(d.action.name)}</b> ${esc(JSON.stringify(d.action.args||{}))}<br><small>${esc(d.action.rationale||'')}</small>`;
+    else if(e.kind==='twin_review') line=`<b>${esc(d.verdict.toUpperCase())}</b> ${esc(d.action)} · twin risk ${d.dm_null??'–'} → ${d.dm_action??'–'} dish-min<br><small>${esc((d.reasons||[]).join(' · '))}</small>`;
+    else line=esc(e.kind.replace(/_/g,' '))+' '+(d.note||d.reason||d.action||'')+(d.result?' — '+esc(d.result.note):'');
+    const col=`var(${COL[e.agent]||'--line'})`;
+    box.insertAdjacentHTML('beforeend',`<div class="ev" style="border-left-color:${col}"><span class="who" style="color:${col}">${e.agent}</span> <small>t=${e.t}</small><div>${line}</div><details><summary>raw</summary><pre>${esc(JSON.stringify(d,null,1))}</pre></details></div>`);
+  }
+  if(atBottom) box.scrollTop=box.scrollHeight;
+}
+function apply(j){ S=j; if(j.trace.length) addTrace(j.trace); since=j.trace_len; render(); }
+async function start(){
+  stop(); $('trace').innerHTML=''; since=0;
+  apply(await api('/api/start','POST',{scenario:$('scn').value,backend:$('be').value,seed:0}));
+}
+async function step(n){ try{ apply(await api('/api/step?since='+since,'POST',{n})); }catch(e){ stop(); $('note').innerHTML=`<div class="note">${esc(e.message)}</div>`; } }
+async function decide(id,d){ apply(await api(`/api/incidents/${id}/${d}?since=${since}`,'POST')); }
+function stop(){ if(timer){clearInterval(timer);timer=null;} $('play').textContent='▶ Play'; }
+$('play').onclick=()=>{ if(timer) return stop(); $('play').textContent='⏸ Pause'; let busy=false; timer=setInterval(async()=>{ if(busy) return; busy=true; await step(1); busy=false; },S&&S.backend==='gemini'?1200:350); };
+$('s1').onclick=()=>step(1); $('s10').onclick=()=>step(10); $('start').onclick=start; $('reveal').onchange=render;
+(async()=>{
+  const sc=await api('/api/scenarios'); $('scn').innerHTML=sc.scenarios.map(s=>`<option>${esc(s)}</option>`).join('');
+  if(!sc.gemini_configured) $('be').querySelector('[value=gemini]').textContent='Gemini agents (no API key on server → falls back)';
+  $('scn').value='cylinder_depletion@CYL-A'; await start();
+})();
+</script>
+</body>
+</html>
