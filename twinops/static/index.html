@@ -115,7 +115,7 @@ function addTrace(evs){
     else if(e.kind==='diagnosis') line=`<b>${esc(d.root_cause)}</b> (${Math.round(d.confidence*100)}%) — ${esc(d.summary||'')}<br><small>tools: ${(d.tools||[]).map(t=>esc(t.tool)).join(', ')||'none'}</small>`;
     else if(e.kind==='proposal') line=`proposes <b>${esc(d.action.name)}</b> ${esc(JSON.stringify(d.action.args||{}))}<br><small>${esc(d.action.rationale||'')}</small>`;
     else if(e.kind==='twin_review') line=`<b>${esc(d.verdict.toUpperCase())}</b> ${esc(d.action)} · twin risk ${d.dm_null??'–'} → ${d.dm_action??'–'} dish-min<br><small>${esc((d.reasons||[]).join(' · '))}</small>`;
-    else line=esc(e.kind.replace(/_/g,' '))+' '+(d.note||d.reason||d.action||'')+(d.result?' — '+esc(d.result.note):'');
+    else line=esc(e.kind.replace(/_/g,' '))+' '+esc(d.note||d.reason||(d.action&&d.action.name)||d.action||'')+(d.result?' — '+esc(d.result.note):'');
     const col=`var(${COL[e.agent]||'--line'})`;
     box.insertAdjacentHTML('beforeend',`<div class="ev" style="border-left-color:${col}"><span class="who" style="color:${col}">${e.agent}</span> <small>t=${e.t}</small><div>${line}</div><details><summary>raw</summary><pre>${esc(JSON.stringify(d,null,1))}</pre></details></div>`);
   }
