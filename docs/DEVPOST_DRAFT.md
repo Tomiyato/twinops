@@ -37,8 +37,13 @@ Randomised combinations of more than two faults, a state estimator instead of th
 ## Built with
 Python, FastAPI, Google Gemini API, google-genai, Docker, pytest
 
+## Third-party components and prior work
+Libraries and services: FastAPI, Uvicorn, Pydantic, pytest, the `google-genai` SDK and the Google Gemini API; hosted on Render.
+The domain was inspired by my earlier repositories (`embryort`, `second-look`), but no code from them is used here: TwinOps was written from scratch in the hackathon window.
+No datasets were used; all telemetry is synthetic. The demo video uses a synthetic narration voice, and model waiting time is cut.
+
 ## Required items checklist
 - [x] Live deployment URL: https://twinops.onrender.com
 - [x] Public repo URL: https://github.com/Tomiyato/twinops
-- [ ] Demo video (script in docs/DEMO_SCRIPT.md)
-- [ ] Mention prior work disclosure (README section) and Adaption Labs? (not used)
+- [x] Demo video: https://youtu.be/NWZ4-fOXbVo
+- [x] Prior work and third-party disclosure (section above); Adaption Labs was not used
